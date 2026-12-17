@@ -9,14 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #09090b;
-      --bg-panel: rgba(24, 24, 27, 0.78);
-      --border: rgba(255, 255, 255, 0.12);
-      --text-main: #fafafa;
-      --text-muted: #a1a1aa;
-      --brand-red: #dc2626;
-      --brand-red-glow: #ef4444;
-      --glow: 0 20px 50px rgba(220, 38, 38, 0.22);
+      --bg-dark: #060b16;
+      --bg-panel: rgba(15, 23, 42, 0.74);
+      --border: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #6366f1;
+      --brand-red: #ef4444;
+      --accent-green: #10b981;
+      --glow-blue: 0 22px 55px rgba(56, 189, 248, 0.2);
     }
 
     * {
@@ -35,14 +37,15 @@
       overflow-x: hidden;
     }
 
+    /* Animated Ambient Background (Blue + Indigo + Subtle Red) */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(255, 255, 255, 0.06), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(185, 28, 28, 0.12), transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(239, 68, 68, 0.08), transparent 38%),
         var(--bg-dark);
     }
 
@@ -51,15 +54,16 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(18px);
+      background: rgba(6, 11, 22, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: auto;
-      padding: 12px 22px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -77,17 +81,22 @@
     .logo-img {
       height: 46px;
       width: auto;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       background: #fff;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
     }
 
     .brand-text {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
-    .brand-text span { color: var(--brand-red-glow); }
+    .brand-text span {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .nav-links {
       display: flex;
@@ -100,39 +109,39 @@
       color: var(--text-muted);
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover { color: var(--accent-blue); }
 
-    .btn-red {
-      background: linear-gradient(135deg, var(--brand-red), #991b1b);
-      color: #fff;
+    .btn-glow {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      color: #06101f;
       border: none;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.34);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-red:hover {
+    .btn-glow:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.5);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.5);
     }
 
-    /* Hero Section */
+    /* Grand Hero Section */
     .hero {
       position: relative;
-      max-width: 1240px;
-      margin: 26px auto 40px;
-      padding: 54px 40px;
-      border-radius: 26px;
+      max-width: 1280px;
+      margin: 28px auto 44px;
+      padding: 64px 44px;
+      border-radius: 30px;
       border: 1px solid var(--border);
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+      gap: 40px;
       align-items: center;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
     }
 
     .hero-bg-img {
@@ -141,14 +150,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.24;
+      opacity: 0.26;
+      filter: saturate(1.15) contrast(1.06);
       z-index: -2;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, rgba(9, 9, 11, 0.95) 20%, rgba(9, 9, 11, 0.72) 65%, rgba(24, 24, 27, 0.85) 100%);
+      background: linear-gradient(115deg, rgba(6, 11, 22, 0.95) 18%, rgba(6, 11, 22, 0.7) 65%, rgba(15, 23, 42, 0.84) 100%);
       z-index: -1;
     }
 
@@ -156,78 +166,89 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(220, 38, 38, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      margin-bottom: 16px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: var(--accent-blue);
+      margin-bottom: 18px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-size: clamp(2.2rem, 4.2vw, 3.45rem);
       line-height: 1.12;
       font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-bottom: 14px;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
     }
-    .hero h1 span { color: var(--brand-red-glow); }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f87171);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .hero p {
-      color: #d4d4d8;
-      font-size: 1.02rem;
-      max-width: 560px;
-      margin-bottom: 24px;
+      color: #cbd5e1;
+      font-size: 1.06rem;
+      max-width: 580px;
+      margin-bottom: 28px;
     }
 
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
     .btn-outline {
       background: rgba(255, 255, 255, 0.06);
       color: #fff;
       border: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, border-color 0.2s;
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
 
-    /* Visual Segment Picker */
+    /* 3D Glass Segment Selector */
     .segment-picker {
-      background: rgba(24, 24, 27, 0.72);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
     }
     .segment-picker h3 {
-      font-size: 0.92rem;
-      color: #e4e4e7;
-      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      font-weight: 700;
     }
     .mini-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
     .mini-tile {
       position: relative;
       height: 88px;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
       cursor: pointer;
       display: flex;
       align-items: flex-end;
       padding: 10px;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.25s, border-color 0.25s;
     }
     .mini-tile img {
       position: absolute;
@@ -235,13 +256,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.55;
+      opacity: 0.58;
+      transition: transform 0.35s, opacity 0.25s;
     }
     .mini-tile::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.92), transparent 65%);
+      background: linear-gradient(to top, rgba(6, 11, 22, 0.92), transparent 65%);
     }
     .mini-tile span {
       position: relative;
@@ -251,157 +273,172 @@
       color: #fff;
     }
     .mini-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--brand-red-glow);
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--accent-blue);
     }
-    .mini-tile.span-2 { grid-column: span 2; height: 80px; }
+    .mini-tile:hover img { transform: scale(1.08); opacity: 0.8; }
 
     /* Trust Strip */
     .trust-strip {
-      max-width: 1240px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
+      max-width: 1280px;
+      margin: 0 auto 52px;
+      padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
     .trust-box {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
       text-align: center;
+      backdrop-filter: blur(12px);
     }
     .trust-box strong {
       display: block;
-      font-size: 1.25rem;
-      color: var(--brand-red-glow);
+      font-size: 1.32rem;
+      color: var(--accent-blue);
+      margin-bottom: 2px;
     }
-    .trust-box span { font-size: 0.84rem; color: var(--text-muted); }
+    .trust-box span { font-size: 0.85rem; color: var(--text-muted); }
 
-    /* Services */
-    .section { max-width: 1240px; margin: 0 auto 72px; padding: 0 20px; }
+    /* Services Section */
+    .section { max-width: 1280px; margin: 0 auto 80px; padding: 0 24px; }
     .section-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 26px;
+      margin-bottom: 30px;
     }
-    .section-top h2 { font-size: 2rem; font-weight: 800; }
-    .section-top p { color: var(--text-muted); font-size: 0.95rem; }
+    .section-top h2 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.5px; }
+    .section-top p { color: var(--text-muted); font-size: 0.96rem; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
     }
+    .tab-btn:hover { color: #fff; border-color: rgba(56, 189, 248, 0.45); }
     .tab-btn.active {
-      background: var(--brand-red);
-      color: #fff;
-      border-color: var(--brand-red);
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      color: #06101f;
+      border-color: transparent;
+      font-weight: 800;
     }
 
+    /* 3D Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 26px;
       perspective: 1200px;
     }
     .card-3d {
-      border-radius: 18px;
+      position: relative;
+      border-radius: 22px;
       overflow: hidden;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transform-style: preserve-3d;
       transition: transform 0.16s ease-out, box-shadow 0.25s, border-color 0.25s;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
     }
     .card-3d:hover {
-      border-color: rgba(239, 68, 68, 0.6);
-      box-shadow: var(--glow);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: var(--glow-blue);
     }
-    .card-media { position: relative; height: 162px; overflow: hidden; }
+    .card-media { position: relative; height: 175px; overflow: hidden; }
     .card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s;
+      transition: transform 0.45s ease;
     }
-    .card-3d:hover .card-media img { transform: scale(1.07); }
+    .card-3d:hover .card-media img { transform: scale(1.08); }
     .card-media::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(24, 24, 27, 1) 4%, transparent 65%);
+      background: linear-gradient(to top, rgba(15, 23, 42, 1) 4%, transparent 65%);
     }
     .badge {
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 2;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      background: rgba(9, 9, 11, 0.85);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
+      letter-spacing: 0.4px;
+      background: rgba(6, 11, 22, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
     }
     .card-body {
-      padding: 6px 20px 20px;
+      padding: 8px 22px 22px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
+      transform: translateZ(18px);
     }
-    .card-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .card-body p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+    .card-body h3 { font-size: 1.14rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .card-body p { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 18px; }
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .price { font-weight: 700; font-size: 0.95rem; }
+    .price { font-weight: 700; font-size: 0.96rem; color: #e2e8f0; }
     .btn-book {
-      background: rgba(220, 38, 38, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      padding: 7px 14px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 7px 15px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .btn-book:hover { background: var(--brand-red); color: #fff; }
+    .btn-book:hover {
+      background: var(--accent-blue);
+      color: #06101f;
+    }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: #09090b;
-      padding: 36px 20px;
+      background: rgba(6, 11, 22, 0.92);
+      padding: 38px 24px;
       color: var(--text-muted);
     }
     .footer-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: auto;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 24px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     /* Modal */
@@ -409,7 +446,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(2, 6, 23, 0.8);
       backdrop-filter: blur(8px);
       justify-content: center;
       align-items: center;
@@ -420,37 +457,41 @@
     .modal {
       width: 100%;
       max-width: 440px;
-      background: #18181b;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      padding: 24px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
     }
-    .modal h3 { margin-bottom: 4px; }
-    .modal p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .modal h3 { font-size: 1.25rem; margin-bottom: 4px; }
+    .modal p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
     .form-group input, .form-group textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: #fff;
       font-size: 0.92rem;
+      outline: none;
     }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-blue); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
     .btn-wa {
-      background: #16a34a;
-      color: #fff;
+      background: var(--accent-green);
+      color: #052e16;
       border: none;
       padding: 10px 18px;
       border-radius: 10px;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 34px 20px; margin: 14px; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 38px 22px; margin: 14px; }
       .nav-links { display: none; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
     }
@@ -459,6 +500,7 @@
 <body>
   <div class="ambient-bg"></div>
 
+  <!-- Navbar -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
@@ -466,73 +508,95 @@
         <div class="brand-text">D2D <span>SERVICEWALE</span></div>
       </a>
       <nav class="nav-links">
-        <a href="#services" onclick="filterSegment('homehelp')">Home Help & Moving</a>
+        <a href="#services" onclick="filterSegment('homehelp')">Home & Manpower</a>
+        <a href="#services" onclick="filterSegment('trades')">Trades & Car</a>
         <a href="#services" onclick="filterSegment('it')">IT & AMC</a>
         <a href="#services" onclick="filterSegment('consultancy')">Consultancy</a>
         <a href="#services" onclick="filterSegment('digital')">Mobile</a>
         <a href="#services" onclick="filterSegment('appliances')">Appliances</a>
       </nav>
-      <button class="btn-red" onclick="openBooking('General Service Enquiry')">Book Now</button>
+      <button class="btn-glow" onclick="openBooking('General Service Enquiry')">Book Now</button>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <section class="hero">
-    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80" alt="Services background" />
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80" alt="Home and business services background" />
     <div class="hero-overlay"></div>
 
     <div>
-      <div class="pill">Trust • Quality • Commitment</div>
+      <div class="pill">● Trust • Quality • Commitment</div>
       <h1>Your Needs. <span>Our Priority.</span></h1>
-      <p>Ghar ki saf-safai, packers & movers, instant hourly house help, laptop/IT AMC, HR payroll & digitalization consultancy, mobile repair aur home appliances—Raj Nagar Extension, Ghaziabad se poore area mein door-to-door service.</p>
+      <p>Ghar ki saf-safai, daily wages skilled manpower, packers & movers, plumber, carpenter, electrician, car repair, IT AMC, HR payroll & digitalization consultancy, mobile repair aur home appliances — sab ek hi bharosemand platform par.</p>
       <div class="hero-actions">
-        <button class="btn-red" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+        <button class="btn-glow" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore All Services</button>
         <button class="btn-outline" onclick="openBooking('Quick Callback Request')">Get Free Callback</button>
       </div>
     </div>
 
+    <!-- Visual Segment Picker -->
     <div class="segment-picker">
-      <h3>Select a segment</h3>
+      <h3>Choose a segment to start</h3>
       <div class="mini-grid">
         <div class="mini-tile" onclick="filterSegment('homehelp', true)">
-          <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=70" alt="Home help" />
-          <span>Home Help & Moving</span>
+          <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=70" alt="Home help and manpower" />
+          <span>Manpower & Moving</span>
+        </div>
+        <div class="mini-tile" onclick="filterSegment('trades', true)">
+          <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=600&q=70" alt="Car repair and trades" />
+          <span>Car, Plumber & Elec.</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('it', true)">
-          <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=70" alt="IT and AMC" />
+          <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=70" alt="IT repair and AMC" />
           <span>IT Services & AMC</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('consultancy', true)">
-          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=70" alt="Consultancy" />
-          <span>HR & Digital Consultancy</span>
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=70" alt="Business consultancy" />
+          <span>HR & Consultancy</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('digital', true)">
-          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=70" alt="Mobile" />
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=70" alt="Mobile repair and sale" />
           <span>Mobile & Digital</span>
         </div>
-        <div class="mini-tile span-2" onclick="filterSegment('appliances', true)">
-          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=70" alt="Appliances" />
-          <span>AC, Washing Machine & Press Repair</span>
+        <div class="mini-tile" onclick="filterSegment('appliances', true)">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=70" alt="AC and appliance repair" />
+          <span>AC & Appliances</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Trust Strip -->
   <section class="trust-strip">
-    <div class="trust-box"><strong>Repair</strong><span>Fast & reliable fixes</span></div>
-    <div class="trust-box"><strong>Home Services</strong><span>Door-to-door help</span></div>
-    <div class="trust-box"><strong>Maintenance</strong><span>AMC & regular care</span></div>
-    <div class="trust-box"><strong>Support</strong><span>Friendly WhatsApp booking</span></div>
+    <div class="trust-box">
+      <strong>Repair</strong>
+      <span>Fast & reliable fixes</span>
+    </div>
+    <div class="trust-box">
+      <strong>Home Services</strong>
+      <span>Door-to-door support</span>
+    </div>
+    <div class="trust-box">
+      <strong>Manpower</strong>
+      <span>Daily & hourly skilled staff</span>
+    </div>
+    <div class="trust-box">
+      <strong>1 Platform</strong>
+      <span>Home + Corporate Solutions</span>
+    </div>
   </section>
 
+  <!-- Services Section -->
   <section class="section" id="services">
     <div class="section-top">
       <div>
         <h2>Our Service Segments</h2>
-        <p>Category select karein aur direct WhatsApp par booking bhejein.</p>
+        <p>Apni zaroorat ke hisaab se category select karein aur direct WhatsApp par book karein.</p>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="all" onclick="filterSegment('all')">All</button>
-        <button class="tab-btn" data-tab="homehelp" onclick="filterSegment('homehelp')">Home Help & Moving</button>
+        <button class="tab-btn" data-tab="homehelp" onclick="filterSegment('homehelp')">Manpower & Moving</button>
+        <button class="tab-btn" data-tab="trades" onclick="filterSegment('trades')">Car, Plumber & Elec.</button>
         <button class="tab-btn" data-tab="it" onclick="filterSegment('it')">IT & AMC</button>
         <button class="tab-btn" data-tab="consultancy" onclick="filterSegment('consultancy')">Consultancy</button>
         <button class="tab-btn" data-tab="digital" onclick="filterSegment('digital')">Mobile</button>
@@ -540,65 +604,243 @@
       </div>
     </div>
 
-    <div class="cards-grid">
+    <div class="cards-grid" id="servicesGrid">
+      <!-- Segment: Home Help, Daily Manpower & Moving -->
       <article class="card-3d" data-segment="homehelp">
-        <div class="card-media"><span class="badge">Home Help</span><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="House cleaning" /></div>
-        <div class="card-body"><div><h3>Hourly Saf-Safai & House Help</h3><p>On-demand helpers for home cleaning, dusting, kitchen help, and daily household chores.</p></div><div class="card-footer"><span class="price">From ~₹199/hr</span><button class="btn-book" onclick="openBooking('Hourly Saf-Safai & House Help')">Book</button></div></div>
+        <div class="card-media">
+          <span class="badge">Home Help</span>
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Hourly housekeeping and cleaning" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Hourly Saf-Safai & House Help</h3>
+            <p>On-demand helpers for home cleaning, dusting, kitchen help, and daily household chores.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹199/hr</span>
+            <button class="btn-book" onclick="openBooking('Hourly Saf-Safai & House Help')">Book</button>
+          </div>
+        </div>
       </article>
 
       <article class="card-3d" data-segment="homehelp">
-        <div class="card-media"><span class="badge">Relocation</span><img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=80" alt="Packers and movers" /></div>
-        <div class="card-body"><div><h3>Packers & Movers</h3><p>Safe packing, loading, shifting, and unloading for home and office relocation.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Packers & Movers')">Get Quote</button></div></div>
+        <div class="card-media">
+          <span class="badge">Daily Manpower</span>
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Daily wages skilled manpower for housekeeping and other work" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Daily Wages Skilled Manpower</h3>
+            <p>Verified daily-wage staff for housekeeping, loading/unloading, office assistance, and general utility work.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Daily / Shift Rate</span>
+            <button class="btn-book" onclick="openBooking('Daily Wages Skilled Manpower')">Book</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-3d" data-segment="homehelp">
+        <div class="card-media">
+          <span class="badge">Relocation</span>
+          <img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=80" alt="Packers and movers" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Packers & Movers</h3>
+            <p>Safe packing, loading, shifting, and unloading for home and office relocation with trained staff.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <button class="btn-book" onclick="openBooking('Packers & Movers')">Get Quote</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Segment: Car Repair & Home Trades -->
+      <article class="card-3d" data-segment="trades">
+        <div class="card-media">
+          <span class="badge">Auto Care</span>
+          <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80" alt="Car repair and maintenance" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Car Repair & Maintenance</h3>
+            <p>Periodic car servicing, engine diagnostics, battery jumpstart, brake check, AC checkup, and minor repairs.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <button class="btn-book" onclick="openBooking('Car Repair & Maintenance')">Book</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card-3d" data-segment="trades">
+        <div class="card-media">
+          <span class="badge">Home Trades</span>
+          <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80" alt="Plumber carpenter and electrician services" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Plumber, Carpenter & Electrician</h3>
+            <p>Pipe leakage, tap/sanitary fitting, furniture & door repair, wiring, switchboard, fan & light installation.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹199</span>
+            <button class="btn-book" onclick="openBooking('Plumber, Carpenter & Electrician')">Book</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Segment: IT Services & AMC -->
+      <article class="card-3d" data-segment="it">
+        <div class="card-media">
+          <span class="badge">IT Services</span>
+          <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" alt="Laptop desktop repair" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Laptop & Desktop Repair</h3>
+            <p>Hardware diagnostics, SSD/RAM upgrades, OS setup, screen, battery, and motherboard repairs.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹349</span>
+            <button class="btn-book" onclick="openBooking('Laptop & Desktop Repair')">Book</button>
+          </div>
+        </div>
       </article>
 
       <article class="card-3d" data-segment="it">
-        <div class="card-media"><span class="badge">IT Services</span><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" alt="Laptop desktop repair" /></div>
-        <div class="card-body"><div><h3>Laptop & Desktop Repair</h3><p>Hardware diagnostics, SSD/RAM upgrades, OS setup, screen, battery, and motherboard repairs.</p></div><div class="card-footer"><span class="price">From ~₹349</span><button class="btn-book" onclick="openBooking('Laptop & Desktop Repair')">Book</button></div></div>
+        <div class="card-media">
+          <span class="badge">IT AMC</span>
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="IT AMC and networking" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>IT Infrastructure & AMC</h3>
+            <p>Annual Maintenance Contracts, Wi-Fi/network setup, CCTV, and printer support for offices and SMEs.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Custom Quote</span>
+            <button class="btn-book" onclick="openBooking('IT Infrastructure & AMC')">Get Quote</button>
+          </div>
+        </div>
       </article>
 
-      <article class="card-3d" data-segment="it">
-        <div class="card-media"><span class="badge">IT AMC</span><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="IT AMC" /></div>
-        <div class="card-body"><div><h3>IT Infrastructure & AMC</h3><p>Annual Maintenance Contracts, Wi-Fi/network setup, CCTV, and printer support for offices.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('IT Infrastructure & AMC')">Get Quote</button></div></div>
+      <!-- Segment: Consultancy -->
+      <article class="card-3d" data-segment="consultancy">
+        <div class="card-media">
+          <span class="badge">Consultancy</span>
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="HR payroll and compliance" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>HR Payroll & Compliance</h3>
+            <p>End-to-end salary processing, PF/ESIC/labour law compliance, attendance management, and HR policy setup.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Consultation</span>
+            <button class="btn-book" onclick="openBooking('HR Payroll & Compliance')">Enquire</button>
+          </div>
+        </div>
       </article>
 
       <article class="card-3d" data-segment="consultancy">
-        <div class="card-media"><span class="badge">Consultancy</span><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="HR payroll" /></div>
-        <div class="card-body"><div><h3>HR Payroll & Compliance</h3><p>Salary processing, PF/ESIC/labour law compliance, attendance management, and HR policy setup.</p></div><div class="card-footer"><span class="price">Consultation</span><button class="btn-book" onclick="openBooking('HR Payroll & Compliance')">Enquire</button></div></div>
+        <div class="card-media">
+          <span class="badge">Consultancy</span>
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Digitalization project management" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Digitalization & Project Management</h3>
+            <p>Business workflow automation, software rollout, and dedicated project management consulting.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Consultation</span>
+            <button class="btn-book" onclick="openBooking('Digitalization & Project Management')">Enquire</button>
+          </div>
+        </div>
       </article>
 
-      <article class="card-3d" data-segment="consultancy">
-        <div class="card-media"><span class="badge">Consultancy</span><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Digitalization" /></div>
-        <div class="card-body"><div><h3>Digitalization & Project Management</h3><p>Business workflow automation, software rollout, and dedicated project management consulting.</p></div><div class="card-footer"><span class="price">Consultation</span><button class="btn-book" onclick="openBooking('Digitalization & Project Management')">Enquire</button></div></div>
+      <!-- Segment: Mobile & Digital -->
+      <article class="card-3d" data-segment="digital">
+        <div class="card-media">
+          <span class="badge">Digital</span>
+          <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Mobile repairing" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Mobile Repairing</h3>
+            <p>Display replacement, battery change, charging port, speaker, and software issues fixed fast.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹499</span>
+            <button class="btn-book" onclick="openBooking('Mobile Repairing')">Book</button>
+          </div>
+        </div>
       </article>
 
       <article class="card-3d" data-segment="digital">
-        <div class="card-media"><span class="badge">Digital</span><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Mobile repairing" /></div>
-        <div class="card-body"><div><h3>Mobile Repairing</h3><p>Display replacement, battery change, charging port, speaker, and software issues.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('Mobile Repairing')">Book</button></div></div>
+        <div class="card-media">
+          <span class="badge">Old Mobile Sale</span>
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="Certified old mobile sale" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Certified Old Mobile Sale</h3>
+            <p>Quality-tested second-hand & refurbished smartphones with proper bill and warranty options.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">Check Stock</span>
+            <button class="btn-book" onclick="openBooking('Certified Old Mobile Sale')">Enquire</button>
+          </div>
+        </div>
       </article>
 
-      <article class="card-3d" data-segment="digital">
-        <div class="card-media"><span class="badge">Old Mobile Sale</span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="Old mobile sale" /></div>
-        <div class="card-body"><div><h3>Certified Old Mobile Sale</h3><p>Quality-tested second-hand & refurbished smartphones with bill and warranty options.</p></div><div class="card-footer"><span class="price">Check Stock</span><button class="btn-book" onclick="openBooking('Certified Old Mobile Sale')">Enquire</button></div></div>
+      <!-- Segment: Home Appliances -->
+      <article class="card-3d" data-segment="appliances">
+        <div class="card-media">
+          <span class="badge">Appliances</span>
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="AC service and repair" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>AC Service & Repair</h3>
+            <p>Split & window AC deep cleaning, gas refill, installation, and cooling troubleshooting.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹499</span>
+            <button class="btn-book" onclick="openBooking('AC Service & Repair')">Book</button>
+          </div>
+        </div>
       </article>
 
       <article class="card-3d" data-segment="appliances">
-        <div class="card-media"><span class="badge">Appliances</span><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="AC repair" /></div>
-        <div class="card-body"><div><h3>AC Service & Repair</h3><p>Split & window AC deep cleaning, gas refill, installation, and cooling troubleshooting.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('AC Service & Repair')">Book</button></div></div>
-      </article>
-
-      <article class="card-3d" data-segment="appliances">
-        <div class="card-media"><span class="badge">Appliances</span><img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80" alt="Washing machine" /></div>
-        <div class="card-body"><div><h3>Washing Machine & Press Repair</h3><p>Top-load, front-load, semi-automatic machine repair plus dry/steam electric iron repair.</p></div><div class="card-footer"><span class="price">From ~₹149</span><button class="btn-book" onclick="openBooking('Washing Machine & Press Repair')">Book</button></div></div>
+        <div class="card-media">
+          <span class="badge">Appliances</span>
+          <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80" alt="Washing machine and press repair" />
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Washing Machine & Press Repair</h3>
+            <p>Top-load, front-load, semi-automatic washing machine repair plus dry/steam electric iron repair.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">From ~₹149</span>
+            <button class="btn-book" onclick="openBooking('Washing Machine & Press Repair')">Book</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
 
+  <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <div>
         <strong style="color:#fff;">D2D SERVICEWALE</strong><br />
         Raj Nagar Extension, Ghaziabad, Uttar Pradesh<br />
-        <em>(Justdial se apna exact shop/office address yahan paste karein)</em>
+        <em>Your Needs. Our Priority. • Trust • Quality • Commitment</em>
       </div>
       <div>
         WhatsApp / Call: +91-XXXXXXXXXX<br />
@@ -607,14 +849,24 @@
     </div>
   </footer>
 
+  <!-- Booking Modal -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <h3 id="modalTitle">Book Service</h3>
-      <p>Apni details bhar dein — yeh seedha WhatsApp par open hoga.</p>
+      <p>Apni details bhar dein — yeh seedha aapke WhatsApp par open hoga.</p>
       <form onsubmit="sendWhatsApp(event)">
-        <div class="form-group"><label>Name</label><input type="text" id="custName" required placeholder="Apna naam likhein" /></div>
-        <div class="form-group"><label>Mobile Number</label><input type="tel" id="custPhone" required placeholder="10-digit mobile number" /></div>
-        <div class="form-group"><label>Address / Requirement</label><textarea id="custNote" rows="2" placeholder="Area, service time, ya requirement"></textarea></div>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="custName" required placeholder="Apna naam likhein" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Address / Requirement</label>
+          <textarea id="custNote" rows="2" placeholder="Area, service time, ya requirement"></textarea>
+        </div>
         <div class="modal-actions">
           <button type="button" class="tab-btn" onclick="closeBooking()">Cancel</button>
           <button type="submit" class="btn-wa">Send on WhatsApp</button>
@@ -632,9 +884,12 @@
         btn.classList.toggle("active", btn.dataset.tab === segment);
       });
       document.querySelectorAll(".card-3d").forEach((card) => {
-        card.style.display = segment === "all" || card.dataset.segment === segment ? "flex" : "none";
+        card.style.display =
+          segment === "all" || card.dataset.segment === segment ? "flex" : "none";
       });
-      if (scrollToGrid) document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+      if (scrollToGrid) {
+        document.getElementById("services").scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     function openBooking(serviceName) {
@@ -643,7 +898,9 @@
       document.getElementById("bookingModal").classList.add("open");
     }
 
-    function closeBooking() { document.getElementById("bookingModal").classList.remove("open"); }
+    function closeBooking() {
+      document.getElementById("bookingModal").classList.remove("open");
+    }
 
     function sendWhatsApp(e) {
       e.preventDefault();
@@ -656,6 +913,7 @@
       e.target.reset();
     }
 
+    // 3D Mouse-Tilt Effect
     document.querySelectorAll(".card-3d").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
