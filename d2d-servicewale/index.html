@@ -17,6 +17,7 @@
       --accent-blue: #38bdf8;
       --accent-indigo: #6366f1;
       --accent-green: #10b981;
+      --accent-gold: #f59e0b;
       --glow-blue: 0 22px 55px rgba(56, 189, 248, 0.22);
     }
 
@@ -90,7 +91,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .nav-links { display: flex; gap: 18px; font-size: 0.86rem; font-weight: 600; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.85rem; font-weight: 600; }
     .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent-blue); }
 
@@ -170,19 +171,8 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-subline {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
-
-    .hero-tagline {
-      font-size: 0.96rem;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      max-width: 560px;
-    }
+    .hero-subline { font-size: 1.18rem; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+    .hero-tagline { font-size: 0.96rem; color: #cbd5e1; margin-bottom: 18px; max-width: 560px; }
 
     .hero-story {
       background: rgba(15, 23, 42, 0.65);
@@ -192,18 +182,9 @@
       margin-bottom: 22px;
       max-width: 560px;
     }
-    .hero-story strong {
-      display: block;
-      color: #fff;
-      font-size: 0.98rem;
-      margin-bottom: 2px;
-    }
-    .hero-story span {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-    }
+    .hero-story strong { display: block; color: #fff; font-size: 0.98rem; margin-bottom: 2px; }
+    .hero-story span { font-size: 0.86rem; color: #cbd5e1; }
 
-    /* Live Search Bar */
     .search-box {
       display: flex;
       align-items: center;
@@ -371,16 +352,8 @@
       margin-bottom: 26px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
-    .segment-slogan-banner h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .segment-slogan-banner p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
+    .segment-slogan-banner h3 { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .segment-slogan-banner p { font-size: 0.92rem; color: #cbd5e1; }
 
     .cards-grid {
       display: grid;
@@ -402,6 +375,9 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
     }
     .card-3d:hover { border-color: rgba(56, 189, 248, 0.6); box-shadow: var(--glow-blue); }
+    .card-3d.featured { border-color: rgba(245, 158, 11, 0.45); }
+    .card-3d.featured:hover { border-color: var(--accent-gold); box-shadow: 0 22px 55px rgba(245, 158, 11, 0.22); }
+
     .card-media { position: relative; height: 162px; overflow: hidden; }
     .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
     .card-3d:hover .card-media img { transform: scale(1.08); }
@@ -424,6 +400,12 @@
       background: rgba(6, 11, 22, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent-blue);
+    }
+    .badge.most-visited {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
     }
     .time-badge {
       position: absolute;
@@ -527,11 +509,11 @@
       margin-top: 8px;
       padding: 8px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-decoration: none;
     }
     .footer-bottom {
@@ -607,12 +589,12 @@
         <div class="brand-text">D2D <span>SERVICEWALE</span></div>
       </a>
       <nav class="nav-links">
+        <a href="#services" onclick="filterSegment('taxi')">Taxi & Driver</a>
         <a href="#services" onclick="filterSegment('homehelp')">Cleaning & Manpower</a>
         <a href="#services" onclick="filterSegment('salon')">Salon & Spa</a>
         <a href="#services" onclick="filterSegment('trades')">Repairs & Painting</a>
-        <a href="#services" onclick="filterSegment('smart')">Smart Products</a>
+        <a href="#services" onclick="filterSegment('appliances')">AC & Appliances</a>
         <a href="#services" onclick="filterSegment('it')">IT & AMC</a>
-        <a href="#services" onclick="filterSegment('consultancy')">Consultancy</a>
       </nav>
       <button class="btn-glow" onclick="openBooking('General Service Enquiry')">Book Now</button>
     </div>
@@ -635,7 +617,7 @@
 
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="serviceSearch" placeholder="Search service (e.g. barber, spa, car, plumber, sofa, AC...)" oninput="searchServices()" />
+        <input type="text" id="serviceSearch" placeholder="Search service (e.g. taxi, driver, plumber, AC, spa, barber...)" oninput="searchServices()" />
         <button class="btn-glow" style="padding:8px 16px;" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Search</button>
       </div>
 
@@ -648,6 +630,11 @@
     <div class="segment-picker">
       <h3>Popular segments (Est. arrival)</h3>
       <div class="mini-grid">
+        <div class="mini-tile" onclick="filterSegment('taxi', true)">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=500&q=70" alt="Taxi and Driver" />
+          <div class="mini-time">⚡ ~15 mins</div>
+          <span>Taxi & Driver</span>
+        </div>
         <div class="mini-tile" onclick="filterSegment('homehelp', true)">
           <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=500&q=70" alt="Cleaning" />
           <div class="mini-time">⚡ ~15 mins</div>
@@ -663,20 +650,15 @@
           <div class="mini-time">⚡ ~20–25 mins</div>
           <span>Repairs, Painting & Car</span>
         </div>
-        <div class="mini-tile" onclick="filterSegment('smart', true)">
-          <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=500&q=70" alt="Smart products" />
-          <div class="mini-time">⚡ ~40 mins</div>
-          <span>Smart Products</span>
+        <div class="mini-tile" onclick="filterSegment('appliances', true)">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=70" alt="AC Repair" />
+          <div class="mini-time">⚡ ~25 mins</div>
+          <span>AC & Appliances</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('it', true)">
           <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=500&q=70" alt="IT AMC" />
           <div class="mini-time">⚡ ~30 mins</div>
           <span>IT Services & AMC</span>
-        </div>
-        <div class="mini-tile" onclick="filterSegment('consultancy', true)">
-          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=70" alt="Consultancy" />
-          <div class="mini-time">⚡ ~30 mins</div>
-          <span>HR & Consultancy</span>
         </div>
       </div>
     </div>
@@ -689,7 +671,7 @@
     </div>
     <div class="promise-card">
       <div class="promise-icon">✓</div>
-      <div><strong>Background-Verified</strong><span>Trusted staff at your doorstep</span></div>
+      <div><strong>Background-Verified</strong><span>Trusted staff & drivers</span></div>
     </div>
     <div class="promise-card">
       <div class="promise-icon">✓</div>
@@ -711,7 +693,9 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="all" onclick="filterSegment('all')">All</button>
+      <button class="tab-btn" data-tab="mostvisited" onclick="filterSegment('mostvisited')">🔥 Most Visited</button>
       <button class="tab-btn" data-tab="express" onclick="filterSegment('express')">⚡ Under 20 Mins</button>
+      <button class="tab-btn" data-tab="taxi" onclick="filterSegment('taxi')">Taxi & Driver</button>
       <button class="tab-btn" data-tab="homehelp" onclick="filterSegment('homehelp')">Cleaning & Manpower</button>
       <button class="tab-btn" data-tab="salon" onclick="filterSegment('salon')">Salon & Spa</button>
       <button class="tab-btn" data-tab="trades" onclick="filterSegment('trades')">Repairs, Painting & Car</button>
@@ -729,6 +713,29 @@
     </div>
 
     <div class="cards-grid" id="servicesGrid">
+      <!-- NEW: Taxi & Professional Driver Segment (Most Visited) -->
+      <article class="card-3d featured" data-segment="taxi" data-visited="true" data-keywords="taxi cab outstation airport ride travel drop pickup most visited">
+        <div class="card-media"><span class="badge most-visited">🔥 Most Visited</span><span class="time-badge">~15 mins</span><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=700&q=75" alt="Professional Taxi Service" /></div>
+        <div class="card-body"><div><h3>Professional Taxi & Cab Service</h3><p>Clean AC cabs for local city rides, airport pickup/drop, and safe outstation trips.</p></div><div class="card-footer"><span class="price">From ~₹12/km</span><button class="btn-book" onclick="openBooking('Professional Taxi & Cab Service (~15 mins)')">Book</button></div></div>
+      </article>
+
+      <article class="card-3d featured" data-segment="taxi" data-visited="true" data-keywords="driver taxi driver chauffeur hourly outstation on call most visited">
+        <div class="card-media"><span class="badge most-visited">🔥 Most Visited</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=75" alt="Professional Driver on Call" /></div>
+        <div class="card-body"><div><h3>Professional Driver on Call</h3><p>Verified, experienced drivers for your personal or office car — hourly, daily, or outstation.</p></div><div class="card-footer"><span class="price">From ~₹199/hr</span><button class="btn-book" onclick="openBooking('Professional Driver on Call (~20 mins)')">Book</button></div></div>
+      </article>
+
+      <!-- Home Repairs (Most Visited) -->
+      <article class="card-3d featured" data-segment="trades" data-visited="true" data-keywords="electrician plumber carpenter tap cupboard switch repair most visited">
+        <div class="card-media"><span class="badge most-visited">🔥 Most Visited</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=75" alt="Electrician Plumber Carpenter" /></div>
+        <div class="card-body"><div><h3>Plumber, Electrician & Carpenter</h3><p>Tap repair, pipe leakage, wiring/switch fixing, and cupboard installation.</p></div><div class="card-footer"><span class="price">From ~₹89</span><button class="btn-book" onclick="openBooking('Plumber, Electrician & Carpenter (~20 mins)')">Book</button></div></div>
+      </article>
+
+      <!-- AC & Appliances (Most Visited) -->
+      <article class="card-3d featured" data-segment="appliances" data-visited="true" data-keywords="ac maintenance washing machine press iron repair appliance most visited">
+        <div class="card-media"><span class="badge most-visited">🔥 Most Visited</span><span class="time-badge">~25 mins</span><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75" alt="AC Maintenance & Appliances" /></div>
+        <div class="card-body"><div><h3>AC Maintenance & Appliance Repair</h3><p>Split/window AC servicing, gas refill, washing machine, and electric iron repair.</p></div><div class="card-footer"><span class="price">From ~₹149</span><button class="btn-book" onclick="openBooking('AC Maintenance & Appliance Repair (~25 mins)')">Book</button></div></div>
+      </article>
+
       <!-- Cleaning, Pest Control & Manpower -->
       <article class="card-3d" data-segment="homehelp" data-keywords="instahelp cleaning housekeeping safai hourly">
         <div class="card-media"><span class="badge">Most Booked</span><span class="time-badge">~15 mins</span><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=75" alt="InstaHelp" /></div>
@@ -766,12 +773,7 @@
         <div class="card-body"><div><h3>Men's Salon / Barber & Massage</h3><p>Haircut, beard grooming, head & body stress-relief massage at home.</p></div><div class="card-footer"><span class="price">From ~₹199</span><button class="btn-book" onclick="openBooking('Mens Salon & Barber (~20 mins)')">Book</button></div></div>
       </article>
 
-      <!-- Home Repairs, Upgrades & Car -->
-      <article class="card-3d" data-segment="trades" data-keywords="electrician plumber carpenter tap cupboard switch repair">
-        <div class="card-media"><span class="badge">Home Repairs</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=75" alt="Electrician Plumber Carpenter" /></div>
-        <div class="card-body"><div><h3>Electrician, Plumber & Carpenter</h3><p>Switch/wiring, tap repair, pipe leakage, and cupboard installation.</p></div><div class="card-footer"><span class="price">From ~₹89</span><button class="btn-book" onclick="openBooking('Electrician, Plumber & Carpenter (~20 mins)')">Book</button></div></div>
-      </article>
-
+      <!-- Upgrades & Car Mechanic -->
       <article class="card-3d" data-segment="trades" data-keywords="wall panels painting home upgrade interior">
         <div class="card-media"><span class="badge">Upgrades</span><span class="time-badge">~45 mins</span><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=75" alt="Painting and Wall Panels" /></div>
         <div class="card-body"><div><h3>Wall Panels & Painting</h3><p>Decorative wall panels, texture paint, and full home painting upgrades.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Wall Panels & Painting (~45 mins)')">Get Quote</button></div></div>
@@ -780,12 +782,6 @@
       <article class="card-3d" data-segment="trades" data-keywords="car mechanic repair maintenance auto servicing battery engine">
         <div class="card-media"><span class="badge">Auto Care</span><span class="time-badge">~25 mins</span><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=700&q=75" alt="Car Repair" /></div>
         <div class="card-body"><div><h3>Car Mechanic & Maintenance</h3><p>Servicing, diagnostics, battery jumpstart, brake check, and minor car repairs.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Car Mechanic & Maintenance (~25 mins)')">Book</button></div></div>
-      </article>
-
-      <!-- Appliances -->
-      <article class="card-3d" data-segment="appliances" data-keywords="ac washing machine press iron repair appliance">
-        <div class="card-media"><span class="badge">Appliances</span><span class="time-badge">~25 mins</span><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75" alt="AC & Appliances" /></div>
-        <div class="card-body"><div><h3>AC, Washing Machine & Press Repair</h3><p>Split/window AC service, gas refill, washing machine, and electric iron repair.</p></div><div class="card-footer"><span class="price">From ~₹149</span><button class="btn-book" onclick="openBooking('AC, Washing Machine & Press Repair (~25 mins)')">Book</button></div></div>
       </article>
 
       <!-- Smart Products -->
@@ -845,8 +841,8 @@
       </div>
       <div class="footer-col">
         <h4>Connect with us</h4>
-        <p style="font-size:0.84rem;margin-bottom:8px;">WhatsApp: +91-XXXXXXXXXX<br />support@d2dservicewale.com</p>
-        <a class="app-badge" onclick="openBooking('WhatsApp Direct Booking')">💬 Book on WhatsApp</a>
+        <p style="font-size:0.84rem;margin-bottom:8px;">WhatsApp: +91 9990897773<br />support@d2dservicewale.com</p>
+        <a class="app-badge" href="https://wa.me/919990897773?text=Hello%20D2D%20SERVICEWALE%2C%20I%20want%20to%20book%20a%20service." target="_blank">💬 Chat on WhatsApp</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -859,7 +855,7 @@
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <h3 id="modalTitle">Book Service</h3>
-      <p>Apni details bhar dein — yeh seedha WhatsApp par open hoga.</p>
+      <p>Apni details bhar dein — yeh seedha WhatsApp (+91 9990897773) par open hoga.</p>
       <form onsubmit="sendWhatsApp(event)">
         <div class="form-group"><label>Name</label><input type="text" id="custName" required placeholder="Apna naam likhein" /></div>
         <div class="form-group"><label>Mobile Number</label><input type="tel" id="custPhone" required placeholder="10-digit mobile number" /></div>
@@ -873,7 +869,7 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "+91-9990897773"; // Apna 10-digit WhatsApp number 91 ke saath dalein
+    const WHATSAPP_NUMBER = "919990897773";
     let selectedService = "";
     let activeSegment = "all";
 
@@ -882,9 +878,17 @@
         title: "Life Gets Busy. We Make It Easier.",
         desc: "From cleaning your home to supporting your business, we bring the right services, the right people and the right solutions to your doorstep."
       },
+      mostvisited: {
+        title: "Customer Favorites. Trusted Every Day.",
+        desc: "Our most booked services — Taxi & Driver, Plumber, and AC Maintenance — ready for quick dispatch."
+      },
       express: {
         title: "Need It Fast? We're Already on the Way.",
         desc: "Quick-dispatch professionals available at your doorstep in an estimated ~15–20 minutes."
+      },
+      taxi: {
+        title: "Safe Rides. Verified Drivers. Every Mile.",
+        desc: "Local rides, airport drops, or outstation trips — book reliable cabs and experienced chauffeurs anytime."
       },
       homehelp: {
         title: "A Cleaner Space. A Happier You.",
@@ -920,7 +924,6 @@
       }
     };
 
-    // Har card par live pulsing dot aur Earliest arrival ETA line lagane ke liye
     document.querySelectorAll(".card-3d").forEach((card) => {
       const badge = card.querySelector(".time-badge");
       if (!badge) return;
@@ -947,10 +950,15 @@
       document.querySelectorAll(".card-3d").forEach((card) => {
         const timeBadge = card.querySelector(".time-badge")?.innerText || "";
         const isExpress = /~15|~20/.test(timeBadge);
+        const isMostVisited = card.dataset.visited === "true";
 
         const matchSeg =
           activeSegment === "all" ||
-          (activeSegment === "express" ? isExpress : card.dataset.segment === activeSegment);
+          (activeSegment === "express"
+            ? isExpress
+            : activeSegment === "mostvisited"
+              ? isMostVisited
+              : card.dataset.segment === activeSegment);
 
         const text = (card.innerText + " " + (card.dataset.keywords || "")).toLowerCase();
         const matchSearch = !q || text.includes(q);
@@ -964,7 +972,9 @@
         ? `${visible} service(s) found for "${q}"`
         : activeSegment === "express"
           ? `Showing ${visible} express services (~15–20 mins arrival)`
-          : `Showing ${visible} services`;
+          : activeSegment === "mostvisited"
+            ? `Showing ${visible} most visited services`
+            : `Showing ${visible} services`;
     }
 
     function filterSegment(segment, scrollToGrid = false) {
@@ -999,7 +1009,6 @@
       e.target.reset();
     }
 
-    // 3D Tilt
     document.querySelectorAll(".card-3d").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
