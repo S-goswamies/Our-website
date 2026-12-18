@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -149,9 +150,9 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: var(--accent-blue);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #6ee7b7;
       margin-bottom: 16px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -247,6 +248,20 @@
       background: linear-gradient(to top, rgba(6, 11, 22, 0.92), transparent 65%);
     }
     .mini-tile span { position: relative; z-index: 2; font-size: 0.78rem; font-weight: 700; color: #fff; }
+    .mini-tile .mini-time {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 2;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      backdrop-filter: blur(6px);
+    }
     .mini-tile:hover { transform: translateY(-3px); border-color: var(--accent-blue); }
     .mini-tile:hover img { transform: scale(1.08); }
 
@@ -359,6 +374,47 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent-blue);
     }
+    /* Fast Arrival Time Badge + Live Pulse Dot */
+    .time-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(6, 11, 22, 0.88);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseDot 1.6s infinite;
+      display: inline-block;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .eta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
     .card-body {
       padding: 6px 20px 20px;
       display: flex;
@@ -368,7 +424,7 @@
       transform: translateZ(16px);
     }
     .card-body h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 5px; color: #fff; }
-    .card-body p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
+    .card-body p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px; }
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -389,7 +445,7 @@
     }
     .btn-book:hover { background: var(--accent-blue); color: #06101f; }
 
-    /* Rich Corporate Footer (Urban Company style) */
+    /* Corporate Footer */
     footer {
       background: rgba(6, 11, 22, 0.96);
       border-top: 1px solid var(--border);
@@ -517,14 +573,13 @@
     <div class="hero-overlay"></div>
 
     <div>
-      <div class="pill">● Trust • Quality • Commitment</div>
+      <div class="pill"><span class="live-dot"></span> Fast Dispatch • ~15–25 Mins Mein Doorstep Par</div>
       <h1>Your Needs. <span>Our Priority.</span></h1>
-      <p>Home cleaning, salon & spa, plumber/electrician/carpenter, car repair, smart products, IT AMC, HR payroll consultancy, aur mobile repair — sab ek hi 3D platform par.</p>
+      <p>Home cleaning, salon & spa, plumber/electrician/carpenter, car repair, smart products, IT AMC, HR payroll consultancy, aur mobile repair — kam se kam time mein aapke ghar tak.</p>
 
-      <!-- Live Search Service Bar -->
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="serviceSearch" placeholder="Search service (e.g. plumber, spa, sofa, car, lock, AC...)" oninput="searchServices()" />
+        <input type="text" id="serviceSearch" placeholder="Search service (e.g. barber, spa, car, plumber, sofa, AC...)" oninput="searchServices()" />
         <button class="btn-glow" style="padding:8px 16px;" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Search</button>
       </div>
 
@@ -535,30 +590,36 @@
     </div>
 
     <div class="segment-picker">
-      <h3>Popular segments</h3>
+      <h3>Popular segments (Est. arrival)</h3>
       <div class="mini-grid">
         <div class="mini-tile" onclick="filterSegment('homehelp', true)">
           <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=500&q=70" alt="Cleaning" />
+          <div class="mini-time">⚡ ~15 mins</div>
           <span>Cleaning & Manpower</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('salon', true)">
           <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=500&q=70" alt="Salon and spa" />
+          <div class="mini-time">⚡ ~15–20 mins</div>
           <span>Salon & Spa</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('trades', true)">
           <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=70" alt="Repairs" />
+          <div class="mini-time">⚡ ~20–25 mins</div>
           <span>Home Repairs & Car</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('smart', true)">
           <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=500&q=70" alt="Smart products" />
+          <div class="mini-time">⚡ ~40 mins</div>
           <span>Smart Products</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('it', true)">
           <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=500&q=70" alt="IT AMC" />
+          <div class="mini-time">⚡ ~30 mins</div>
           <span>IT Services & AMC</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('consultancy', true)">
           <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&q=70" alt="Consultancy" />
+          <div class="mini-time">⚡ ~30 mins</div>
           <span>HR & Consultancy</span>
         </div>
       </div>
@@ -567,8 +628,8 @@
 
   <section class="promises">
     <div class="promise-card">
-      <div class="promise-icon">✓</div>
-      <div><strong>Trained Professionals</strong><span>Skilled & experienced experts</span></div>
+      <div class="promise-icon">⚡</div>
+      <div><strong>Express Arrival</strong><span>Estimated ~15–30 mins dispatch</span></div>
     </div>
     <div class="promise-card">
       <div class="promise-icon">✓</div>
@@ -594,6 +655,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="all" onclick="filterSegment('all')">All</button>
+      <button class="tab-btn" data-tab="express" onclick="filterSegment('express')">⚡ Under 20 Mins</button>
       <button class="tab-btn" data-tab="homehelp" onclick="filterSegment('homehelp')">Cleaning & Manpower</button>
       <button class="tab-btn" data-tab="salon" onclick="filterSegment('salon')">Salon & Spa</button>
       <button class="tab-btn" data-tab="trades" onclick="filterSegment('trades')">Repairs, Painting & Car</button>
@@ -607,90 +669,90 @@
     <div class="cards-grid" id="servicesGrid">
       <!-- Cleaning, Pest Control & Manpower -->
       <article class="card-3d" data-segment="homehelp" data-keywords="instahelp cleaning housekeeping safai hourly">
-        <div class="card-media"><span class="badge">Most Booked</span><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=75" alt="InstaHelp" /></div>
-        <div class="card-body"><div><h3>Hourly Help & Home Cleaning</h3><p>On-demand InstaHelp-style cleaning, dusting, and daily household chores.</p></div><div class="card-footer"><span class="price">From ~₹199/hr</span><button class="btn-book" onclick="openBooking('Hourly Help & Home Cleaning')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Most Booked</span><span class="time-badge">~15 mins</span><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=75" alt="InstaHelp" /></div>
+        <div class="card-body"><div><h3>Hourly Help & Home Cleaning</h3><p>On-demand InstaHelp-style cleaning, dusting, and daily household chores.</p></div><div class="card-footer"><span class="price">From ~₹199/hr</span><button class="btn-book" onclick="openBooking('Hourly Help & Home Cleaning (~15 mins)')">Book</button></div></div>
       </article>
 
       <article class="card-3d" data-segment="homehelp" data-keywords="bathroom intense cleaning pest control deep clean">
-        <div class="card-media"><span class="badge">Cleaning & Pest</span><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=75" alt="Bathroom Cleaning" /></div>
-        <div class="card-body"><div><h3>Intense Cleaning & Pest Control</h3><p>Deep bathroom cleaning, kitchen degreasing, and home pest control treatments.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('Intense Cleaning & Pest Control')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Cleaning & Pest</span><span class="time-badge">~35 mins</span><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=75" alt="Bathroom Cleaning" /></div>
+        <div class="card-body"><div><h3>Intense Cleaning & Pest Control</h3><p>Deep bathroom cleaning, kitchen degreasing, and home pest control treatments.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('Intense Cleaning & Pest Control (~35 mins)')">Book</button></div></div>
       </article>
 
       <article class="card-3d" data-segment="homehelp" data-keywords="sofa carpet fabric cleaning upholstery">
-        <div class="card-media"><span class="badge">Most Booked</span><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=75" alt="Sofa Cleaning" /></div>
-        <div class="card-body"><div><h3>Fabric Sofa Cleaning</h3><p>Deep vacuuming and shampoo extraction for sofas, cushions, and carpets.</p></div><div class="card-footer"><span class="price">From ~₹399</span><button class="btn-book" onclick="openBooking('Fabric Sofa Cleaning')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Most Booked</span><span class="time-badge">~30 mins</span><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=700&q=75" alt="Sofa Cleaning" /></div>
+        <div class="card-body"><div><h3>Fabric Sofa Cleaning</h3><p>Deep vacuuming and shampoo extraction for sofas, cushions, and carpets.</p></div><div class="card-footer"><span class="price">From ~₹399</span><button class="btn-book" onclick="openBooking('Fabric Sofa Cleaning (~30 mins)')">Book</button></div></div>
       </article>
 
       <article class="card-3d" data-segment="homehelp" data-keywords="daily wages manpower packers movers shifting loading">
-        <div class="card-media"><span class="badge">Manpower</span><img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=700&q=75" alt="Manpower and Moving" /></div>
-        <div class="card-body"><div><h3>Daily Wages Manpower & Moving</h3><p>Skilled daily-wage housekeeping staff, office helpers, and Packers & Movers.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Daily Wages Manpower & Moving')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Manpower</span><span class="time-badge">~45 mins</span><img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=700&q=75" alt="Manpower and Moving" /></div>
+        <div class="card-body"><div><h3>Daily Wages Manpower & Moving</h3><p>Skilled daily-wage housekeeping staff, office helpers, and Packers & Movers.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Daily Wages Manpower & Moving (~45 mins)')">Book</button></div></div>
       </article>
 
       <!-- Salon & Spa -->
       <article class="card-3d" data-segment="salon" data-keywords="women salon threading waxing facial beauty">
-        <div class="card-media"><span class="badge">Women's Salon</span><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=700&q=75" alt="Women Salon" /></div>
-        <div class="card-body"><div><h3>Women's Salon & Threading</h3><p>Facial, waxing, threading, manicure, and salon grooming at home.</p></div><div class="card-footer"><span class="price">From ~₹99</span><button class="btn-book" onclick="openBooking('Womens Salon & Threading')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Women's Salon</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=700&q=75" alt="Women Salon" /></div>
+        <div class="card-body"><div><h3>Women's Salon & Threading</h3><p>Facial, waxing, threading, manicure, and salon grooming at home.</p></div><div class="card-footer"><span class="price">From ~₹99</span><button class="btn-book" onclick="openBooking('Womens Salon & Threading (~20 mins)')">Book</button></div></div>
       </article>
 
       <article class="card-3d" data-segment="salon" data-keywords="spa women massage swedish deep tissue abhyangam stress relief">
-        <div class="card-media"><span class="badge">Spa for Women</span><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=75" alt="Spa for Women" /></div>
-        <div class="card-body"><div><h3>Spa for Women (Massage)</h3><p>Stress-relief Swedish massage, deep tissue, and full-body Abhyangam therapy.</p></div><div class="card-footer"><span class="price">From ~₹899</span><button class="btn-book" onclick="openBooking('Spa for Women Massage')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Spa for Women</span><span class="time-badge">~15 mins</span><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=75" alt="Spa for Women" /></div>
+        <div class="card-body"><div><h3>Spa for Women (Massage)</h3><p>Stress-relief Swedish massage, deep tissue, and full-body Abhyangam therapy.</p></div><div class="card-footer"><span class="price">From ~₹899</span><button class="btn-book" onclick="openBooking('Spa for Women Massage (~15 mins)')">Book</button></div></div>
       </article>
 
-      <article class="card-3d" data-segment="salon" data-keywords="men salon massage haircut grooming shave">
-        <div class="card-media"><span class="badge">Men's Salon</span><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=75" alt="Men Salon" /></div>
-        <div class="card-body"><div><h3>Men's Salon & Massage</h3><p>Haircut, beard grooming, head & body stress-relief massage at home.</p></div><div class="card-footer"><span class="price">From ~₹199</span><button class="btn-book" onclick="openBooking('Mens Salon & Massage')">Book</button></div></div>
+      <article class="card-3d" data-segment="salon" data-keywords="men salon barber massage haircut grooming shave">
+        <div class="card-media"><span class="badge">Men's Salon</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=75" alt="Men Salon" /></div>
+        <div class="card-body"><div><h3>Men's Salon / Barber & Massage</h3><p>Haircut, beard grooming, head & body stress-relief massage at home.</p></div><div class="card-footer"><span class="price">From ~₹199</span><button class="btn-book" onclick="openBooking('Mens Salon & Barber (~20 mins)')">Book</button></div></div>
       </article>
 
       <!-- Home Repairs, Upgrades & Car -->
       <article class="card-3d" data-segment="trades" data-keywords="electrician plumber carpenter tap cupboard switch repair">
-        <div class="card-media"><span class="badge">Home Repairs</span><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=75" alt="Electrician Plumber Carpenter" /></div>
-        <div class="card-body"><div><h3>Electrician, Plumber & Carpenter</h3><p>Switch/wiring, tap repair, pipe leakage, and cupboard installation.</p></div><div class="card-footer"><span class="price">From ~₹89</span><button class="btn-book" onclick="openBooking('Electrician, Plumber & Carpenter')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Home Repairs</span><span class="time-badge">~20 mins</span><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=75" alt="Electrician Plumber Carpenter" /></div>
+        <div class="card-body"><div><h3>Electrician, Plumber & Carpenter</h3><p>Switch/wiring, tap repair, pipe leakage, and cupboard installation.</p></div><div class="card-footer"><span class="price">From ~₹89</span><button class="btn-book" onclick="openBooking('Electrician, Plumber & Carpenter (~20 mins)')">Book</button></div></div>
       </article>
 
       <article class="card-3d" data-segment="trades" data-keywords="wall panels painting home upgrade interior">
-        <div class="card-media"><span class="badge">Upgrades</span><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=75" alt="Painting and Wall Panels" /></div>
-        <div class="card-body"><div><h3>Wall Panels & Painting</h3><p>Decorative wall panels, texture paint, and full home painting upgrades.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Wall Panels & Painting')">Get Quote</button></div></div>
+        <div class="card-media"><span class="badge">Upgrades</span><span class="time-badge">~45 mins</span><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=75" alt="Painting and Wall Panels" /></div>
+        <div class="card-body"><div><h3>Wall Panels & Painting</h3><p>Decorative wall panels, texture paint, and full home painting upgrades.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Wall Panels & Painting (~45 mins)')">Get Quote</button></div></div>
       </article>
 
-      <article class="card-3d" data-segment="trades" data-keywords="car repair maintenance auto servicing battery engine">
-        <div class="card-media"><span class="badge">Auto Care</span><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=700&q=75" alt="Car Repair" /></div>
-        <div class="card-body"><div><h3>Car Repair & Maintenance</h3><p>Servicing, diagnostics, battery jumpstart, brake check, and minor car repairs.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Car Repair & Maintenance')">Book</button></div></div>
+      <article class="card-3d" data-segment="trades" data-keywords="car mechanic repair maintenance auto servicing battery engine">
+        <div class="card-media"><span class="badge">Auto Care</span><span class="time-badge">~25 mins</span><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=700&q=75" alt="Car Repair" /></div>
+        <div class="card-body"><div><h3>Car Mechanic & Maintenance</h3><p>Servicing, diagnostics, battery jumpstart, brake check, and minor car repairs.</p></div><div class="card-footer"><span class="price">Custom Quote</span><button class="btn-book" onclick="openBooking('Car Mechanic & Maintenance (~25 mins)')">Book</button></div></div>
       </article>
 
       <!-- Appliances -->
       <article class="card-3d" data-segment="appliances" data-keywords="ac washing machine press iron repair appliance">
-        <div class="card-media"><span class="badge">Appliances</span><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75" alt="AC & Appliances" /></div>
-        <div class="card-body"><div><h3>AC, Washing Machine & Press Repair</h3><p>Split/window AC service, gas refill, washing machine, and electric iron repair.</p></div><div class="card-footer"><span class="price">From ~₹149</span><button class="btn-book" onclick="openBooking('AC, Washing Machine & Press Repair')">Book</button></div></div>
+        <div class="card-media"><span class="badge">Appliances</span><span class="time-badge">~25 mins</span><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=75" alt="AC & Appliances" /></div>
+        <div class="card-body"><div><h3>AC, Washing Machine & Press Repair</h3><p>Split/window AC service, gas refill, washing machine, and electric iron repair.</p></div><div class="card-footer"><span class="price">From ~₹149</span><button class="btn-book" onclick="openBooking('AC, Washing Machine & Press Repair (~25 mins)')">Book</button></div></div>
       </article>
 
       <!-- Smart Products -->
       <article class="card-3d" data-segment="smart" data-keywords="smart water purifier lock air conditioner native product">
-        <div class="card-media"><span class="badge">Smart Products</span><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=75" alt="Smart Products" /></div>
-        <div class="card-body"><div><h3>Smart Lock, Purifier & AC</h3><p>Smart door locks, RO water purifiers, and smart air conditioner sales & install.</p></div><div class="card-footer"><span class="price">Enquire Now</span><button class="btn-book" onclick="openBooking('Smart Products (Lock / Purifier / AC)')">Enquire</button></div></div>
+        <div class="card-media"><span class="badge">Smart Products</span><span class="time-badge">~40 mins</span><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=75" alt="Smart Products" /></div>
+        <div class="card-body"><div><h3>Smart Lock, Purifier & AC</h3><p>Smart door locks, RO water purifiers, and smart air conditioner sales & install.</p></div><div class="card-footer"><span class="price">Enquire Now</span><button class="btn-book" onclick="openBooking('Smart Products (~40 mins)')">Enquire</button></div></div>
       </article>
 
       <!-- IT & AMC -->
       <article class="card-3d" data-segment="it" data-keywords="laptop desktop repair it amc network cctv printer">
-        <div class="card-media"><span class="badge">IT & AMC</span><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=75" alt="IT and AMC" /></div>
-        <div class="card-body"><div><h3>Laptop, Desktop & IT AMC</h3><p>System repair, SSD/RAM upgrades, networking, CCTV, and corporate IT AMC.</p></div><div class="card-footer"><span class="price">From ~₹349</span><button class="btn-book" onclick="openBooking('Laptop, Desktop & IT AMC')">Book</button></div></div>
+        <div class="card-media"><span class="badge">IT & AMC</span><span class="time-badge">~30 mins</span><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=75" alt="IT and AMC" /></div>
+        <div class="card-body"><div><h3>Laptop, Desktop & IT AMC</h3><p>System repair, SSD/RAM upgrades, networking, CCTV, and corporate IT AMC.</p></div><div class="card-footer"><span class="price">From ~₹349</span><button class="btn-book" onclick="openBooking('Laptop, Desktop & IT AMC (~30 mins)')">Book</button></div></div>
       </article>
 
       <!-- Consultancy -->
       <article class="card-3d" data-segment="consultancy" data-keywords="hr payroll compliance digitalization project management consultant">
-        <div class="card-media"><span class="badge">Consultancy</span><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=75" alt="HR Payroll Consultancy" /></div>
-        <div class="card-body"><div><h3>HR Payroll & Digital Consultancy</h3><p>Payroll/PF/ESIC compliance, workflow digitalization & project management.</p></div><div class="card-footer"><span class="price">Consultation</span><button class="btn-book" onclick="openBooking('HR Payroll & Digital Consultancy')">Enquire</button></div></div>
+        <div class="card-media"><span class="badge">Consultancy</span><span class="time-badge">~30 mins call</span><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=75" alt="HR Payroll Consultancy" /></div>
+        <div class="card-body"><div><h3>HR Payroll & Digital Consultancy</h3><p>Payroll/PF/ESIC compliance, workflow digitalization & project management.</p></div><div class="card-footer"><span class="price">Consultation</span><button class="btn-book" onclick="openBooking('HR Payroll & Digital Consultancy (~30 mins)')">Enquire</button></div></div>
       </article>
 
       <!-- Mobile -->
       <article class="card-3d" data-segment="digital" data-keywords="mobile repair old phone second hand smartphone">
-        <div class="card-media"><span class="badge">Mobile & Digital</span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=75" alt="Mobile Repair and Sale" /></div>
-        <div class="card-body"><div><h3>Mobile Repair & Old Mobile Sale</h3><p>Screen/battery repair plus certified second-hand smartphones with bill.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('Mobile Repair & Old Mobile Sale')">Enquire</button></div></div>
+        <div class="card-media"><span class="badge">Mobile & Digital</span><span class="time-badge">~30 mins</span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=75" alt="Mobile Repair and Sale" /></div>
+        <div class="card-body"><div><h3>Mobile Repair & Old Mobile Sale</h3><p>Screen/battery repair plus certified second-hand smartphones with bill.</p></div><div class="card-footer"><span class="price">From ~₹499</span><button class="btn-book" onclick="openBooking('Mobile Repair & Old Mobile Sale (~30 mins)')">Enquire</button></div></div>
       </article>
     </div>
   </section>
 
-  <!-- Corporate Footer (Urban Company style) -->
+  <!-- Corporate Footer -->
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
@@ -727,7 +789,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 D2D SERVICEWALE. All rights reserved.</span>
-      <span>Trust • Quality • Commitment</span>
+      <span>Estimated arrival times depend on location & slot availability.</span>
     </div>
   </footer>
 
@@ -753,19 +815,45 @@
     let selectedService = "";
     let activeSegment = "all";
 
+    // Har card par live pulsing dot aur Earliest arrival ETA line lagane ke liye
+    document.querySelectorAll(".card-3d").forEach((card) => {
+      const badge = card.querySelector(".time-badge");
+      if (!badge) return;
+      const timeText = badge.innerText.trim();
+      badge.innerHTML = `<span class="live-dot"></span> ${timeText}`;
+
+      const bodyTop = card.querySelector(".card-body > div");
+      if (bodyTop) {
+        const eta = document.createElement("div");
+        eta.className = "eta-tag";
+        eta.innerHTML = `<span class="live-dot"></span> Earliest arrival: ${timeText}`;
+        bodyTop.appendChild(eta);
+      }
+    });
+
     function applyFilters() {
       const q = document.getElementById("serviceSearch").value.trim().toLowerCase();
       let visible = 0;
       document.querySelectorAll(".card-3d").forEach((card) => {
-        const matchSeg = activeSegment === "all" || card.dataset.segment === activeSegment;
+        const timeBadge = card.querySelector(".time-badge")?.innerText || "";
+        const isExpress = /~15|~20/.test(timeBadge);
+
+        const matchSeg =
+          activeSegment === "all" ||
+          (activeSegment === "express" ? isExpress : card.dataset.segment === activeSegment);
+
         const text = (card.innerText + " " + (card.dataset.keywords || "")).toLowerCase();
         const matchSearch = !q || text.includes(q);
         const show = matchSeg && matchSearch;
+
         card.style.display = show ? "flex" : "none";
         if (show) visible++;
       });
-      document.getElementById("resultCount").innerText =
-        q ? `${visible} service(s) found for "${q}"` : `Showing ${visible} services`;
+      document.getElementById("resultCount").innerText = q
+        ? `${visible} service(s) found for "${q}"`
+        : activeSegment === "express"
+          ? `Showing ${visible} express services (~15–20 mins arrival)`
+          : `Showing ${visible} services`;
     }
 
     function filterSegment(segment, scrollToGrid = false) {
