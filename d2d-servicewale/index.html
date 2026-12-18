@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D2D SERVICEWALE | Your Needs. Our Priority.</title>
+  <title>D2D SERVICEWALE | Every Need Has a Solution.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -113,8 +112,8 @@
     .hero {
       position: relative;
       max-width: 1300px;
-      margin: 24px auto 40px;
-      padding: 54px 40px;
+      margin: 24px auto 34px;
+      padding: 52px 40px;
       border-radius: 28px;
       border: 1px solid var(--border);
       overflow: hidden;
@@ -131,14 +130,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.24;
+      opacity: 0.22;
       z-index: -2;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, rgba(6, 11, 22, 0.95) 20%, rgba(6, 11, 22, 0.72) 65%, rgba(15, 23, 42, 0.86) 100%);
+      background: linear-gradient(115deg, rgba(6, 11, 22, 0.96) 22%, rgba(6, 11, 22, 0.74) 65%, rgba(15, 23, 42, 0.88) 100%);
       z-index: -1;
     }
 
@@ -148,30 +147,61 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.42);
       color: #6ee7b7;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
       line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.9px;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
     .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #f87171);
+      background: linear-gradient(90deg, #34d399, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p { color: #cbd5e1; font-size: 1rem; max-width: 560px; margin-bottom: 22px; }
+    .hero-subline {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .hero-tagline {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+
+    .hero-story {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+    .hero-story strong {
+      display: block;
+      color: #fff;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+    .hero-story span {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
 
     /* Live Search Bar */
     .search-box {
@@ -183,7 +213,7 @@
       border: 1px solid rgba(56, 189, 248, 0.42);
       border-radius: 16px;
       padding: 8px 10px 8px 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
     .search-box input {
@@ -191,7 +221,7 @@
       background: transparent;
       border: none;
       color: #fff;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       outline: none;
     }
     .search-box input::placeholder { color: #94a3b8; }
@@ -268,7 +298,7 @@
     /* Promises Strip */
     .promises {
       max-width: 1300px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
       padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -306,12 +336,12 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .section-top h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; }
     .section-top p { color: var(--text-muted); font-size: 0.94rem; }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
       padding: 8px 15px;
       border-radius: 999px;
@@ -329,6 +359,27 @@
       color: #06101f;
       border-color: transparent;
       font-weight: 800;
+    }
+
+    /* Dynamic Segment Slogan Banner */
+    .segment-slogan-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(30, 41, 59, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 4px solid var(--accent-green);
+      border-radius: 18px;
+      padding: 18px 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .segment-slogan-banner h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .segment-slogan-banner p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
     }
 
     .cards-grid {
@@ -374,7 +425,6 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent-blue);
     }
-    /* Fast Arrival Time Badge + Live Pulse Dot */
     .time-badge {
       position: absolute;
       top: 12px;
@@ -557,9 +607,9 @@
         <div class="brand-text">D2D <span>SERVICEWALE</span></div>
       </a>
       <nav class="nav-links">
-        <a href="#services" onclick="filterSegment('homehelp')">Cleaning & Help</a>
+        <a href="#services" onclick="filterSegment('homehelp')">Cleaning & Manpower</a>
         <a href="#services" onclick="filterSegment('salon')">Salon & Spa</a>
-        <a href="#services" onclick="filterSegment('trades')">Repairs & Car</a>
+        <a href="#services" onclick="filterSegment('trades')">Repairs & Painting</a>
         <a href="#services" onclick="filterSegment('smart')">Smart Products</a>
         <a href="#services" onclick="filterSegment('it')">IT & AMC</a>
         <a href="#services" onclick="filterSegment('consultancy')">Consultancy</a>
@@ -573,9 +623,15 @@
     <div class="hero-overlay"></div>
 
     <div>
-      <div class="pill"><span class="live-dot"></span> Fast Dispatch • ~15–25 Mins Mein Doorstep Par</div>
-      <h1>Your Needs. <span>Our Priority.</span></h1>
-      <p>Home cleaning, salon & spa, plumber/electrician/carpenter, car repair, smart products, IT AMC, HR payroll consultancy, aur mobile repair — kam se kam time mein aapke ghar tak.</p>
+      <div class="pill"><span class="live-dot"></span> TRUST • QUALITY • COMMITMENT</div>
+      <h1>D2D SERVICEWALE<br /><span>Every Need Has a Solution.</span></h1>
+      <div class="hero-subline">We're Just a Call Away.</div>
+      <p class="hero-tagline">Your home. Your lifestyle. Your business. One trusted service partner.</p>
+
+      <div class="hero-story">
+        <strong>Life Gets Busy. We Make It Easier.</strong>
+        <span>From cleaning your home to supporting your business, we bring the right services, the right people and the right solutions to your doorstep.</span>
+      </div>
 
       <div class="search-box">
         <span>🔍</span>
@@ -605,7 +661,7 @@
         <div class="mini-tile" onclick="filterSegment('trades', true)">
           <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=70" alt="Repairs" />
           <div class="mini-time">⚡ ~20–25 mins</div>
-          <span>Home Repairs & Car</span>
+          <span>Repairs, Painting & Car</span>
         </div>
         <div class="mini-tile" onclick="filterSegment('smart', true)">
           <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=500&q=70" alt="Smart products" />
@@ -664,6 +720,12 @@
       <button class="tab-btn" data-tab="it" onclick="filterSegment('it')">IT & AMC</button>
       <button class="tab-btn" data-tab="consultancy" onclick="filterSegment('consultancy')">Consultancy</button>
       <button class="tab-btn" data-tab="digital" onclick="filterSegment('digital')">Mobile</button>
+    </div>
+
+    <!-- Dynamic Segment Tagline / Slogan Banner -->
+    <div class="segment-slogan-banner" id="segmentSlogan">
+      <h3 id="sloganTitle">Life Gets Busy. We Make It Easier.</h3>
+      <p id="sloganDesc">From cleaning your home to supporting your business, we bring the right services, the right people and the right solutions to your doorstep.</p>
     </div>
 
     <div class="cards-grid" id="servicesGrid">
@@ -760,7 +822,7 @@
           <img src="d2d.jpeg" alt="D2D Logo" style="height:36px;border-radius:6px;background:#fff;" />
           <strong style="color:#fff;font-size:1.1rem;">D2D SERVICEWALE</strong>
         </div>
-        <p style="font-size:0.84rem;line-height:1.6;">Raj Nagar Extension, Ghaziabad, Uttar Pradesh.<br />Your Needs. Our Priority.</p>
+        <p style="font-size:0.84rem;line-height:1.6;">Raj Nagar Extension, Ghaziabad, Uttar Pradesh.<br />Every Need Has a Solution.</p>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
@@ -789,7 +851,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 D2D SERVICEWALE. All rights reserved.</span>
-      <span>Estimated arrival times depend on location & slot availability.</span>
+      <span>TRUST • QUALITY • COMMITMENT</span>
     </div>
   </footer>
 
@@ -811,9 +873,52 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Apna 10-digit WhatsApp number 91 ke saath dalein
+    const WHATSAPP_NUMBER = "91-9990897773"; // Apna 10-digit WhatsApp number 91 ke saath dalein
     let selectedService = "";
     let activeSegment = "all";
+
+    const SEGMENT_SLOGANS = {
+      all: {
+        title: "Life Gets Busy. We Make It Easier.",
+        desc: "From cleaning your home to supporting your business, we bring the right services, the right people and the right solutions to your doorstep."
+      },
+      express: {
+        title: "Need It Fast? We're Already on the Way.",
+        desc: "Quick-dispatch professionals available at your doorstep in an estimated ~15–20 minutes."
+      },
+      homehelp: {
+        title: "A Cleaner Space. A Happier You.",
+        desc: "From daily home cleaning to dependable manpower, we bring comfort, cleanliness and helping hands to your doorstep."
+      },
+      salon: {
+        title: "Because You Deserve to Feel Your Best.",
+        desc: "Relax, refresh and feel confident with professional beauty and wellness services at your convenience."
+      },
+      trades: {
+        title: "Small Repairs. Big Peace of Mind.",
+        desc: "From a leaking tap to a beautiful home makeover, we help keep everything working and looking its best."
+      },
+      appliances: {
+        title: "Keeping Your Home Running Smoothly.",
+        desc: "Reliable AC, washing machine, and appliance repair so daily routines never slow down."
+      },
+      smart: {
+        title: "Smarter Homes. Safer Living.",
+        desc: "Modern smart locks, water purifiers, and air conditioners installed with care and precision."
+      },
+      it: {
+        title: "Zero Downtime. Total Reliability.",
+        desc: "From laptop repairs to complete office IT AMC, we keep your technology running seamlessly."
+      },
+      consultancy: {
+        title: "Smart Strategy. Smooth Operations.",
+        desc: "HR payroll, compliance, and digitalization consultancy tailored to help your business grow."
+      },
+      digital: {
+        title: "Stay Connected Without the Wait.",
+        desc: "Fast mobile repairs and quality-checked second-hand smartphones you can trust."
+      }
+    };
 
     // Har card par live pulsing dot aur Earliest arrival ETA line lagane ke liye
     document.querySelectorAll(".card-3d").forEach((card) => {
@@ -834,6 +939,11 @@
     function applyFilters() {
       const q = document.getElementById("serviceSearch").value.trim().toLowerCase();
       let visible = 0;
+
+      const slogan = SEGMENT_SLOGANS[activeSegment] || SEGMENT_SLOGANS.all;
+      document.getElementById("sloganTitle").innerText = slogan.title;
+      document.getElementById("sloganDesc").innerText = slogan.desc;
+
       document.querySelectorAll(".card-3d").forEach((card) => {
         const timeBadge = card.querySelector(".time-badge")?.innerText || "";
         const isExpress = /~15|~20/.test(timeBadge);
@@ -849,6 +959,7 @@
         card.style.display = show ? "flex" : "none";
         if (show) visible++;
       });
+
       document.getElementById("resultCount").innerText = q
         ? `${visible} service(s) found for "${q}"`
         : activeSegment === "express"
